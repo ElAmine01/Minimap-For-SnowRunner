@@ -12,6 +12,25 @@
   "rotate_with_player": true,
   "show_player_arrow": true,
 
+  "show_game_route": true,
+  "game_route_slot": -1,
+  "blip_show_waypoints": true,
+  "map_icons": {
+    "garages": true,
+    "service": true,
+    "fuel": true,
+    "tasks": true,
+    "contracts": true,
+    "contests": true,
+    "watchtowers": true,
+    "gateways": true,
+    "warehouses": true,
+    "trailer_stores": true,
+    "upgrades": true,
+    "timber": true,
+    "cargo_sites": true
+  },
+
   "_key_help": "Windows virtual-key codes in decimal. F5=116 F6=117 Plus=187 Minus=189",
   "toggle_key": 116,
   "reload_key": 117,
