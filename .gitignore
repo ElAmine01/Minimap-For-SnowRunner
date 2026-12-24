@@ -1,1 +1,12 @@
+# PyInstaller work files
 build/
+dist/
+*.spec
+
+# Compiled icon generator: shipped in the release ZIP, not in the repository
+tools/build_game_icons/
+tools/build_game_icons.exe
+
+# Python cache
+__pycache__/
+*.py[cod]

@@ -219,6 +219,9 @@ def build(pak_path, output):
 def prepare(pak_path, output):
     if not pak_path.is_file():
         raise FileNotFoundError(f"Missing game UI archive: {pak_path}")
+    if getattr(sys, "frozen", False):
+        # Compiled build: all dependencies are bundled, no private environment needed.
+        return build(pak_path, output)
     version = sys.version_info[:2]
     if version not in ((3, 13), (3, 14)):
         raise ValueError("Install Python 3.13 or 3.14 for the game icon generator.")

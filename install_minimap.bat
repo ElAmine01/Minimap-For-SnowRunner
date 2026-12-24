@@ -73,9 +73,9 @@ for %%F in ("SnowMap.asi" "SnowMap\options.json" "SnowMap\blips.png" "dinput8.dl
     exit /b 1
   )
 )
-if not exist "%SM_SOURCE%\tools\build_game_icons.exe" (
+if not exist "%SM_SOURCE%\tools\build_game_icons\build_game_icons.exe" (
   if not exist "%SM_SOURCE%\tools\build_game_icons.py" (
-    echo Missing package file: tools\build_game_icons.exe
+    echo Missing package file: tools\build_game_icons\build_game_icons.exe
     echo Extract the whole archive to a normal folder, then run the installer again.
     exit /b 1
   )
@@ -136,8 +136,8 @@ if not exist "%SM_UI_PAK%" (
 echo Generating map icons from the installed game...
 
 rem --- 1. Bundled executable: no Python required ---
-if exist "%SM_SOURCE%\tools\build_game_icons.exe" (
-  "%SM_SOURCE%\tools\build_game_icons.exe" --prepare "%SM_UI_PAK%" "%SM_TARGET%\SnowMap\cache"
+if exist "%SM_SOURCE%\tools\build_game_icons\build_game_icons.exe" (
+  "%SM_SOURCE%\tools\build_game_icons\build_game_icons.exe" --prepare "%SM_UI_PAK%" "%SM_TARGET%\SnowMap\cache"
   if errorlevel 1 goto iconsFailed
   exit /b 0
 )
@@ -155,7 +155,7 @@ for %%V in (3.14 3.13) do (
 rem --- 3. Fallback: python on PATH ---
 python -c "import sys; sys.exit(sys.version_info[:2] not in ((3,13),(3,14)))" >nul 2>nul
 if errorlevel 1 (
-  echo tools\build_game_icons.exe is missing and Python 3.13 or 3.14 was not found.
+  echo tools\build_game_icons\build_game_icons.exe is missing and Python 3.13 or 3.14 was not found.
   echo Download the full SnowMap package again.
   exit /b 1
 )

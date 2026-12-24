@@ -20,13 +20,24 @@ The installer copies `SnowMap.asi` and `SnowMap\blips.png` to the game's `Source
 
 The bundled `dinput8.dll` loads SnowMap when there is no existing ASI loader. The installer reuses an existing copy of the bundled loader or a recognized Ultimate ASI Loader. If it finds an unfamiliar `dinput8.dll`, it stops before copying any mod files. For manual installation with that DLL, confirm it loads `SnowMap.asi` from `Sources\Bin` and keep it when copying the mod files.
 
-The installer prepares the original map symbols from the game’s own `preload\paks\client\gfx.pak` before updating the mod. This step requires Windows Python 3.13 or 3.14. On first use it installs the helper libraries in `%LOCALAPPDATA%\SnowMap\tools` and needs internet access if the wheels are missing from the pip cache. Later runs reuse those libraries. If preparation fails, the installer stops before copying the mod files.
+The installer prepares the original map symbols from the game’s own `preload\paks\client\gfx.pak` before updating the mod. It uses the bundled `tools\build_game_icons\build_game_icons.exe`, so neither Python nor internet access is required. If preparation fails, the installer stops before copying the mod files.
 
-To rebuild just the symbols, run the following command from the extracted download folder. Adjust the two paths for your installation and use `-3.13` if that is your Python version.
+To rebuild just the symbols, run the following command from the extracted download folder. Adjust the two paths for your installation.
 
 ```powershell
-py -3.14 tools\build_game_icons.py --prepare "D:\SteamLibrary\steamapps\common\SnowRunner\preload\paks\client\gfx.pak" "D:\SteamLibrary\steamapps\common\SnowRunner\Sources\Bin\SnowMap\cache"
+tools\build_game_icons\build_game_icons.exe --prepare "D:\SteamLibrary\steamapps\common\SnowRunner\preload\paks\client\gfx.pak" "D:\SteamLibrary\steamapps\common\SnowRunner\Sources\Bin\SnowMap\cache"
 ```
+
+### Building the icon generator
+
+The executable is not stored in the repository. Build it with Python 3.14 from the repository root, then include the whole `tools\build_game_icons` folder in the release ZIP:
+
+```powershell
+py -3.14 -m pip install pillow==12.2.0 prespyc==0.3.0 resvg-py==0.5.0 xxhash==4.1.0 pyinstaller
+py -3.14 -m PyInstaller --onedir --clean --noconfirm --name build_game_icons --distpath tools --workpath build --specpath build --collect-all prespyc --collect-all resvg_py tools\build_game_icons.py
+```
+
+Without the executable, the installer falls back to Python 3.13 or 3.14 and `tools\build_game_icons.py`, which installs its libraries in `%LOCALAPPDATA%\SnowMap\tools` on first use.
 
 Launch SnowRunner and leave the garage. The first download of a map requires internet access.
 
